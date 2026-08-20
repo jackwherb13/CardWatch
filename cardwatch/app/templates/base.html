@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CardWatch{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <span class="brand">CardWatch</span>
+    <a href="/" {% if active == 'collection' %}class="active"{% endif %}>Collection</a>
+    <a href="/scan" {% if active == 'scan' %}class="active"{% endif %}>Scan</a>
+    <a href="/deals" {% if active == 'deals' %}class="active"{% endif %}>Deals</a>
+    <a href="/watchlist" {% if active == 'watchlist' %}class="active"{% endif %}>Watchlist</a>
+    <a href="/status" {% if active == 'status' %}class="active"{% endif %}>Status</a>
+  </nav>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
